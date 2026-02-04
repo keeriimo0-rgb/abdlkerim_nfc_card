@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdikerim | Digital Solutions Consultant</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        --dark: #0a0a12;
+        --card-bg: rgba(255, 255, 255, 0.08);
+        --text: #ffffff;
+        --text-light: rgba(255, 255, 255, 0.8);
+        --accent: #f093fb;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        --radius: 24px;
+        --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0a12 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(102, 126, 234, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 90% 30%,
+            rgba(240, 147, 251, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 80%,
+            rgba(79, 172, 254, 0.1) 0%,
+            transparent 50%
+          );
+        z-index: -1;
+      }
+
+      .container {
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Floating Cards Effect */
+      .main-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border-radius: var(--radius);
+        padding: 40px 30px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 30px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .main-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: var(--gradient-1);
+        opacity: 0.1;
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .main-card > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Profile Section */
+      .profile-section {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .avatar-container {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 25px;
+        position: relative;
+      }
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--gradient-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        position: relative;
+        z-index: 2;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .avatar:hover img {
+        transform: scale(1.1);
+      }
+
+      .fallback-icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        background: var(--gradient-5);
+        z-index: 1;
+      }
+
+      .avatar-ring {
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        border-radius: 50%;
+        background: var(--gradient-3);
+        opacity: 0.3;
+        animation: pulse-ring 3s infinite;
+      }
+
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.95);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.5;
+        }
+        100% {
+          transform: scale(0.95);
+          opacity: 0.3;
+        }
+      }
+
+      .nfc-sparkle {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--gradient-4);
+        color: var(--dark);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        z-index: 3;
+        animation: sparkle 2s infinite;
+        cursor: pointer;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .name {
+        font-family: "Montserrat", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #667eea, #f093fb, #4facfe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .title {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+      }
+
+      .title::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: var(--gradient-3);
+        border-radius: 2px;
+      }
+
+      /* Tagline */
+      .tagline {
+        font-size: 1rem;
+        color: var(--text-light);
+        max-width: 300px;
+        margin: 0 auto;
+        line-height: 1.5;
+      }
+
+      /* Action Buttons */
+      .action-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 40px;
+      }
+
+      .action-btn {
+        padding: 20px;
+        border-radius: 16px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: none;
+        cursor: pointer;
+        color: white;
+        text-align: center;
+      }
+
+      .action-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.7s ease;
+      }
+
+      .action-btn:hover::before {
+        left: 100%;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .btn-call {
+        background: var(--gradient-1);
+        color: white;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        color: white;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+      }
+
+      .btn-vcf {
+        grid-column: span 2;
+        background: var(--gradient-2);
+        color: white;
+        box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+      }
+
+      /* Services */
+      .services-section {
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .services-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .service-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 25px;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: var(--gradient-3);
+        transition: width 0.3s ease;
+      }
+
+      .service-card:hover::before {
+        width: 8px;
+      }
+
+      .service-card:hover {
+        transform: translateX(10px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .service-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .service-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        color: white;
+      }
+
+      .icon-web {
+        background: var(--gradient-1);
+      }
+      .icon-auto {
+        background: var(--gradient-2);
+      }
+      .icon-nfc {
+        background: var(--gradient-3);
+      }
+
+      .service-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .service-features {
+        list-style: none;
+      }
+
+      .service-features li {
+        margin-bottom: 8px;
+        color: var(--text-light);
+        font-size: 0.95rem;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .service-features li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      /* NFC Spotlight */
+      .nfc-spotlight {
+        background: rgba(79, 172, 254, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 40px;
+        text-align: center;
+        border: 1px solid rgba(79, 172, 254, 0.3);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .nfc-spotlight:hover {
+        transform: scale(1.02);
+      }
+
+      .nfc-spotlight::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(79, 172, 254, 0.1) 0%,
+          transparent 70%
+        );
+        animation: rotate 15s linear infinite reverse;
+      }
+
+      .nfc-spotlight > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .nfc-title {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(90deg, #4facfe, #00f2fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nfc-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin: 25px 0;
+      }
+
+      .nfc-tag {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        border: 1px solid rgba(79, 172, 254, 0.5);
+        backdrop-filter: blur(10px);
+      }
+
+      /* Contact Section */
+      .contact-section {
+        margin-bottom: 30px;
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 15px;
+      }
+
+      .contact-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 25px;
+        text-decoration: none;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: var(--transition);
+        border: 1px solid transparent;
+      }
+
+      .contact-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-5px);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .contact-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        color: white;
+      }
+
+      .contact-phone {
+        background: var(--gradient-1);
+      }
+      .contact-whatsapp {
+        background: linear-gradient(135deg, #25d366, #128c7e);
+      }
+      .contact-website {
+        background: var(--gradient-2);
+      }
+
+      .contact-info h3 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        color: white;
+      }
+
+      .contact-info p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 25px 0;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        position: relative;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 2px;
+        background: var(--gradient-3);
+        border-radius: 1px;
+      }
+
+      .nfc-tagline {
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 1px;
+        margin-top: 10px;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background: rgba(26, 26, 46, 0.95);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        position: relative;
+        animation: modalSlideUp 0.4s ease;
+      }
+
+      @keyframes modalSlideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(90deg);
+      }
+
+      .modal-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--gradient-4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--dark);
+        font-size: 2rem;
+      }
+
+      .modal-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: white;
+      }
+
+      .modal-content p {
+        color: var(--text-light);
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      /* Social Icons */
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0 30px;
+      }
+
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-size: 1.2rem;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background: var(--gradient-1);
+        transform: translateY(-3px);
+      }
+
+      /* QR Code Modal */
+      .qr-container {
+        margin: 25px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        display: inline-block;
+      }
+
+      .qr-code {
+        width: 180px;
+        height: 180px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 3rem;
+        color: #333;
+        font-weight: bold;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 10px;
+        }
+
+        .main-card {
+          padding: 30px 20px;
+        }
+
+        .name {
+          font-size: 2rem;
+        }
+
+        .action-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .btn-vcf {
+          grid-column: span 1;
+        }
+
+        .nfc-features {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .modal-content {
+          padding: 30px 20px;
+        }
+
+        .service-card:hover {
+          transform: translateX(5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- VCF Modal -->
+    <div id="vcfModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <div class="modal-icon">
+          <i class="fas fa-cloud-download-alt"></i>
+        </div>
+        <h3>Save Contact</h3>
+        <p>
+          Download the VCF file to instantly save Abdikerim's contact
+          information to your phone's address book.
+        </p>
+        <div class="action-grid">
+          <button id="downloadVcf" class="action-btn btn-vcf">
+            <i class="fas fa-download"></i> Download VCF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close qr-close">&times;</button>
+        <div class="modal-icon" style="background: var(--gradient-5)">
+          <i class="fas fa-qrcode"></i>
+        </div>
+        <h3>Scan to Connect</h3>
+        <p>
+          Scan this QR code with your phone's camera to instantly save my
+          contact information.
+        </p>
+        <div class="qr-container">
+          <div class="qr-code">AKM</div>
+        </div>
+        <p style="font-size: 0.9rem; margin-top: 15px; color: #aaa">
+          Point your camera at this code
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Main Card -->
+      <div class="main-card">
+        <!-- Profile -->
+        <div class="profile-section">
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar">
+              <!-- Multiple image source options for "abdlkerim_pro" -->
+              <img
+                src="abdlkerim_pro.jpg"
+                alt="Abdikerim Mohammed"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'abdlkerim_pro.png';
+                "
+              />
+              <img
+                src="abdlkerim_pro.jpeg"
+                alt="Abdikerim Mohammed"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'abdlkerim_pro.webp';
+                "
+              />
+              <img
+                src="abdlkerim_pro.webp"
+                alt="Abdikerim Mohammed"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'https://i.imgur.com/placeholder.jpg';
+                "
+              />
+              <div class="fallback-icon">
+                <i class="fas fa-user-tie"></i>
+              </div>
+            </div>
+            <div class="nfc-sparkle" id="openQrModal">
+              <i class="fas fa-qrcode"></i>
+            </div>
+          </div>
+          <h1 class="name">Abdikerim Mohammed</h1>
+          <div class="title">Digital Solutions Consultant</div>
+          <p class="tagline">
+            Transforming businesses through innovative digital solutions and
+            automation
+          </p>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="social-icons">
+          <a href="https://abdlkerim.com" target="_blank" class="social-icon">
+            <i class="fas fa-globe"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="social-icon">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com" target="_blank" class="social-icon">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:contact@abdlkerim.com" class="social-icon">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-grid">
+          <a href="tel:0930885764" class="action-btn btn-call">
+            <i class="fas fa-phone-alt"></i> Call Now
+          </a>
+          <a
+            href="https://wa.me/+251930885764"
+            target="_blank"
+            class="action-btn btn-whatsapp"
+          >
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <button id="openVcf" class="action-btn btn-vcf">
+            <i class="fas fa-id-card"></i> Save Contact
+          </button>
+        </div>
+
+        <!-- Services -->
+        <div class="services-section">
+          <h2 class="section-title">What I Do</h2>
+          <div class="services-grid">
+            <div class="service-card" onclick="showServiceInfo('web')">
+              <div class="service-header">
+                <div class="service-icon icon-web">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="service-name">Digital Services</h3>
+              </div>
+              <ul class="service-features">
+                <li>Responsive Websites</li>
+                <li>Landing Page Design</li>
+                <li>SEO & Google Business</li>
+                <li>Social Media Setup</li>
+              </ul>
+            </div>
+
+            <div class="service-card" onclick="showServiceInfo('auto')">
+              <div class="service-header">
+                <div class="service-icon icon-auto">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="service-name">Automation</h3>
+              </div>
+              <ul class="service-features">
+                <li>WhatsApp Flows</li>
+                <li>Telegram Bots</li>
+                <li>AI Chatbots</li>
+                <li>Business Automation</li>
+              </ul>
+            </div>
+
+            <div class="service-card" onclick="showServiceInfo('nfc')">
+              <div class="service-header">
+                <div class="service-icon icon-nfc">
+                  <i class="fas fa-wave-square"></i>
+                </div>
+                <h3 class="service-name">NFC Solutions</h3>
+              </div>
+              <ul class="service-features">
+                <li>Smart Business Cards</li>
+                <li>Custom Landing Pages</li>
+                <li>Tap-to-Connect</li>
+                <li>No App Required</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- NFC Spotlight -->
+        <div
+          class="nfc-spotlight"
+          onclick="
+            window.open(
+              'https://wa.me/+251930885764?text=Hi!%20I%27m%20interested%20in%20NFC%20business%20cards',
+              '_blank',
+            )
+          "
+        >
+          <h2 class="nfc-title">NFC Business Cards</h2>
+          <p style="color: var(--text-light); margin-bottom: 20px">
+            Your digital identity in physical form. Tap to connect instantly.
+          </p>
+          <div class="nfc-features">
+            <span class="nfc-tag">Works on iPhone & Android</span>
+            <span class="nfc-tag">Always Up to Date</span>
+            <span class="nfc-tag">Professional Design</span>
+            <span class="nfc-tag">Instant Connection</span>
+          </div>
+          <div
+            class="action-btn"
+            style="
+              background: var(--gradient-3);
+              color: white;
+              display: inline-flex;
+              margin-top: 10px;
+            "
+          >
+            <i class="fas fa-info-circle"></i>
+            Get NFC Cards
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-section">
+          <h2 class="section-title">Connect With Me</h2>
+          <div class="contact-grid">
+            <a href="tel:0930885764" class="contact-card">
+              <div class="contact-icon contact-phone">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="contact-info">
+                <h3>Direct Call</h3>
+                <p>+251 930 885 764</p>
+              </div>
+            </a>
+
+            <a
+              href="https://wa.me/+251930885764"
+              target="_blank"
+              class="contact-card"
+            >
+              <div class="contact-icon contact-whatsapp">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-info">
+                <h3>WhatsApp</h3>
+                <p>Message me directly anytime</p>
+              </div>
+            </a>
+
+            <a
+              href="https://abdlkerim.com"
+              target="_blank"
+              class="contact-card"
+            >
+              <div class="contact-icon contact-website">
+                <i class="fas fa-globe"></i>
+              </div>
+              <div class="contact-info">
+                <h3>Website</h3>
+                <p>abdlkerim.com - View my work</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <div>© <span id="currentYear"></span> Abdikerim Mohammed</div>
+        <div class="nfc-tagline">
+          <i class="fas fa-wave-square"></i>
+          TAP NFC CARD TO SAVE • VCF CONTACT AVAILABLE
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Set current year
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // VCF Modal functionality
+      const openVcfBtn = document.getElementById("openVcf");
+      const vcfModal = document.getElementById("vcfModal");
+      const downloadVcfBtn = document.getElementById("downloadVcf");
+      const modalClose = document.querySelectorAll(".modal-close");
+      const qrModal = document.getElementById("qrModal");
+      const openQrModalBtn = document.getElementById("openQrModal");
+      const qrClose = document.querySelector(".qr-close");
+
+      // Try multiple image sources
+      function tryImageSources() {
+        const avatar = document.querySelector(".avatar");
+        const imgSources = [
+          "abdlkerim_pro.jpg",
+          "abdlkerim_pro.png",
+          "abdlkerim_pro.jpeg",
+          "abdlkerim_pro.webp",
+          "profile.jpg",
+          "profile.png",
+          "abdlkerim.jpg",
+          "https://i.imgur.com/placeholder.jpg", // Fallback
+        ];
+
+        let currentIndex = 0;
+
+        function tryNextImage() {
+          if (currentIndex >= imgSources.length) {
+            // All sources failed, show fallback icon
+            const fallback = document.querySelector(".fallback-icon");
+            fallback.style.display = "flex";
+            const imgs = avatar.querySelectorAll("img");
+            imgs.forEach((img) => (img.style.display = "none"));
+            return;
+          }
+
+          const img = new Image();
+          img.src = imgSources[currentIndex];
+          img.onload = function () {
+            // Hide all images first
+            const allImgs = avatar.querySelectorAll("img");
+            allImgs.forEach((img) => {
+              img.style.display = "none";
+              img.style.opacity = "0";
+            });
+
+            // Show the loaded image
+            const targetImg = avatar.querySelector(
+              `img[src="${imgSources[currentIndex]}"]`,
+            );
+            if (targetImg) {
+              targetImg.style.display = "block";
+              targetImg.style.opacity = "1";
+              targetImg.style.position = "absolute";
+              targetImg.style.top = "0";
+              targetImg.style.left = "0";
+              targetImg.style.width = "100%";
+              targetImg.style.height = "100%";
+              targetImg.style.objectFit = "cover";
+
+              // Hide fallback
+              const fallback = document.querySelector(".fallback-icon");
+              fallback.style.display = "none";
+            }
+          };
+
+          img.onerror = function () {
+            currentIndex++;
+            tryNextImage();
+          };
+        }
+
+        tryNextImage();
+      }
+
+      // Generate VCF content
+      function generateVcf() {
+        return `BEGIN:VCARD
+VERSION:3.0
+FN:Abdikerim Mohammed
+N:Mohammed;Abdikerim;;;
+TITLE:Digital Solutions Consultant
+ORG:Digital Solutions;
+TEL;TYPE=CELL:+251930885764
+URL:https://abdlkerim.com
+EMAIL:contact@abdlkerim.com
+NOTE:Specializing in web development, automation solutions, and NFC business cards.
+REV:${new Date().toISOString()}
+END:VCARD`;
+      }
+
+      // Download VCF file
+      function downloadVcfFile() {
+        const vcfContent = generateVcf();
+        const blob = new Blob([vcfContent], { type: "text/vcard" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Abdikerim-Mohammed.vcf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
+
+        // Close modal and show success
+        vcfModal.style.display = "none";
+        showNotification("✅ Contact downloaded! Open the file to save.");
+      }
+
+      // Show notification
+      function showNotification(message) {
+        // Remove existing notification
+        const existingNotification = document.querySelector(".notification");
+        if (existingNotification) {
+          existingNotification.remove();
+        }
+
+        const notification = document.createElement("div");
+        notification.className = "notification";
+        notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #43e97b, #38f9d7);
+                color: #0a0a12;
+                padding: 15px 30px;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 1001;
+                font-weight: 600;
+                animation: slideUp 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 250px;
+                text-align: center;
+                backdrop-filter: blur(10px);
+            `;
+
+        // Add slide up animation
+        const style = document.createElement("style");
+        style.textContent = `
+                @keyframes slideUp {
+                    from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+                    to { transform: translateX(-50%) translateY(0); opacity: 1; }
+                }
+            `;
+        document.head.appendChild(style);
+
+        notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.opacity = "0";
+          notification.style.transition = "opacity 0.3s ease";
+          setTimeout(() => {
+            if (notification.parentNode) {
+              document.body.removeChild(notification);
+            }
+            if (style.parentNode) {
+              document.head.removeChild(style);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Show service info
+      function showServiceInfo(service) {
+        const messages = {
+          web: "Web Development & Digital Presence: I create responsive, modern websites that help businesses establish their online presence effectively.",
+          auto: "Business Automation: Streamline your operations with custom automation solutions including chatbots, workflows, and AI integration.",
+          nfc: "NFC Solutions: Transform your networking with smart business cards that work on all smartphones without any app installation.",
+        };
+
+        showNotification(
+          messages[service] ||
+            "Learn more about this service by contacting me directly.",
+        );
+      }
+
+      // Event listeners
+      openVcfBtn.addEventListener("click", () => {
+        vcfModal.style.display = "flex";
+      });
+
+      openQrModalBtn.addEventListener("click", () => {
+        qrModal.style.display = "flex";
+      });
+
+      downloadVcfBtn.addEventListener("click", downloadVcfFile);
+
+      modalClose.forEach((closeBtn) => {
+        closeBtn.addEventListener("click", function () {
+          this.closest(".modal").style.display = "none";
+        });
+      });
+
+      // Close modals when clicking outside
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+
+      // Close modals with Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal").forEach((modal) => {
+            modal.style.display = "none";
+          });
+        }
+      });
+
+      // Add interactive hover effects
+      document
+        .querySelectorAll(
+          ".service-card, .contact-card, .action-btn, .social-icon",
+        )
+        .forEach((element) => {
+          element.addEventListener("mouseenter", function () {
+            if (this.classList.contains("service-card")) {
+              this.style.transform = "translateX(10px) scale(1.02)";
+            } else if (this.classList.contains("contact-card")) {
+              this.style.transform = "translateY(-5px) scale(1.02)";
+            } else if (this.classList.contains("social-icon")) {
+              this.style.transform = "translateY(-3px) scale(1.1)";
+            } else {
+              this.style.transform = "translateY(-5px) scale(1.05)";
+            }
+          });
+
+          element.addEventListener("mouseleave", function () {
+            if (!this.classList.contains("social-icon")) {
+              this.style.transform = "";
+            } else {
+              this.style.transform = "";
+            }
+          });
+        });
+
+      // Add click animations with ripple effect
+      document
+        .querySelectorAll(
+          ".action-btn, .contact-card, .service-card, .social-icon",
+        )
+        .forEach((button) => {
+          button.addEventListener("click", function (e) {
+            // Ripple effect
+            const ripple = document.createElement("span");
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    pointer-events: none;
+                    z-index: 1;
+                `;
+
+            this.style.position = "relative";
+            this.style.overflow = "hidden";
+            this.appendChild(ripple);
+
+            setTimeout(() => {
+              if (ripple.parentNode) {
+                ripple.remove();
+              }
+            }, 600);
+          });
+        });
+
+      // Add ripple animation
+      const rippleStyle = document.createElement("style");
+      rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+      document.head.appendChild(rippleStyle);
+
+      // Copy email to clipboard
+      document
+        .querySelectorAll(".social-icon")[3]
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          navigator.clipboard.writeText("contact@abdlkerim.com").then(() => {
+            showNotification("📧 Email copied to clipboard!");
+          });
+          return false;
+        });
+
+      // Add a subtle background animation
+      document.addEventListener("mousemove", function (e) {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+
+        document.body.style.background = `
+          linear-gradient(
+            135deg,
+            rgba(10, 10, 18, 0.95) 0%,
+            rgba(26, 26, 46, 0.95) 50%,
+            rgba(22, 33, 62, 0.95) 100%
+          ),
+          radial-gradient(
+            circle at ${x * 100}% ${y * 100}%,
+            rgba(102, 126, 234, 0.1) 0%,
+            transparent 50%
+          )
+        `;
+      });
+
+      // Try to load the image when page loads
+      document.addEventListener("DOMContentLoaded", tryImageSources);
+
+      // Also try on window load
+      window.addEventListener("load", tryImageSources);
+    </script>
+  </body>
+</html>
